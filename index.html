@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voor Elise ✧</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+<div id="magic-cursor"></div>
+<div id="hidden-heart" onclick="explodeHearts()">❤</div>
+    <div class="bg-overlay"></div>
+    <div id="heart-container"></div>
+
+    <!-- SECTIE 1: INTRO -->
+<section id="step-1" class="active">
+    <div class="glass-card">
+        <span class="corner-heart tl">❤</span>
+        <span class="corner-heart tr">❤</span>
+        <span class="eyebrow">Hé Elise</span>
+        <h1 class="serf">Ben je klaar voor je verrassing?</h1>
+            <div class="button-group">
+                <button onclick="nextStep(2)" class="btn-primary">Ja, ik ben benieuwd ✧</button>
+                <button onclick="nextStep('no')" class="btn-link">Nee, nog niet</button>
+         <span class="corner-heart bl">❤</span>
+        <span class="corner-heart br">❤</span>
+    </section>
+
+    <!-- SECTIE: NEE -->
+    <section id="step-no">
+        <div class="glass-card">
+            <h1 class="serf">Ahhh... nou!</h1>
+            <p>Het is je verjaardag, je hebt eigenlijk geen keuze...</p>
+            <button onclick="nextStep(2)" class="btn-primary" style="margin-top:20px;">Oké, vooruit dan ❤</button>
+        </div>
+    </section>
+
+    <!-- SECTIE 2: FOTOMUUR -->
+<!-- SECTIE 2: FOTOMUUR -->
+    <section id="step-2">
+        <div class="photo-container">
+            <!-- Je kunt hier 8 foto's kwijt -->
+            <div class="polaroid p1"><img src="img/foto1.jpg"></div>
+            <div class="polaroid p2"><img src="img/foto2.jpg"></div>
+            <div class="polaroid p3"><img src="img/foto3.jpg"></div>
+            <div class="polaroid p4"><img src="img/foto4.jpg"></div>
+            <div class="polaroid p5"><img src="img/foto5.jpg"></div>
+            <div class="polaroid p6"><img src="img/foto6.jpg"></div>
+            <div class="polaroid p7"><img src="img/foto7.jpg"></div>
+            <div class="polaroid p8"><img src="img/foto8.jpg"></div>
+        </div>
+        <div class="content-overlay">
+            <h1 class="serf white">Onze mooiste momenten</h1>
+            <button onclick="nextStep(3)" class="btn-white shadow-lg">Mooi hè? ✧</button>
+        </div>
+    </section>
+
+    <!-- SECTIE 3: COMPLIMENTEN -->
+    <section id="step-3">
+        <div class="glass-card">
+            <h1 class="serf">Waarom je goud waard bent</h1>
+            <div class="compliment-box">
+                <p id="compliment-text">"Je bent de meest lieve vriendin ooit. ❤"</p>
+            </div>
+            <button onclick="newCompliment()" class="btn-outline">Nog één ✧</button>
+            <br>
+            <button onclick="nextStep(4)" class="btn-primary" style="margin-top: 40px;">En nu... Taart! 🍰</button>
+        </div>
+    </section>
+
+    <!-- SECTIE 4: DE TAART -->
+    <section id="step-4">
+        <h1 class="serf" style="margin-bottom: 20px;">Doe een wens...</h1>
+        <p style="margin-bottom: 40px; color: var(--sage);">Klik op de kaarsjes om ze uit te blazen</p>
+        <div class="cake">
+            <div class="tier tier-bottom"></div>
+            <div class="tier tier-top"></div>
+            <div class="candles">
+                <div class="candle" onclick="blowOut(this)"><div class="flame"></div></div>
+                <div class="candle" onclick="blowOut(this)"><div class="flame"></div></div>
+                <div class="candle" onclick="blowOut(this)"><div class="flame"></div></div>
+            </div>
+        </div>
+        <button id="gift-unlock" class="btn-primary hidden" onclick="nextStep(5)" style="margin-top: 50px;">Open je cadeau 🎀</button>
+    </section>
+
+    <!-- SECTIE 5: HET CADEAU -->
+    <section id="step-5">
+        <div class="glass-card gift-reveal">
+            <div id="gift-container">
+                <div class="gift-box" id="gift-icon">
+                    <div class="gift-lid"></div>
+                    <div class="gift-ribbon"></div>
+                </div>
+            </div>
+            <div id="final-content" class="hidden">
+                <span class="eyebrow">Gefeliciteerd Elise!</span>
+                <h1 class="serf">Verrassing!</h1>
+                <div class="ticket">
+                    <span class="ticket-brand">Birthday Voucher</span>
+                    <h2 class="serf">Luxe Diner & Wijn 🍾</h2>
+                    <p>Datum: Wanneer jij wilt</p>
+                </div>
+                <p class="love-note">Ik hoop dat je een geweldige dag hebt. <br> Je verdient het! ❤</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

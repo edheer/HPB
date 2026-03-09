@@ -1,0 +1,267 @@
+:root {
+    --sage: #82947d;
+    --sage-light: #f4f7f1;
+    --gold: #c5a059;
+    --text: #3a4738;
+    --white: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--sage-light);
+    color: var(--text);
+    overflow: hidden;
+    height: 100vh;
+}
+
+.bg-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at top right, rgba(130, 148, 125, 0.15), transparent);
+    z-index: -1;
+}
+
+section {
+    position: absolute;
+    width: 100%; height: 100%;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.6s ease-in-out, transform 0.6s ease-out;
+    transform: scale(0.95);
+}
+
+section.active {
+    display: flex;
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Typography */
+.serf { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 2rem; margin-bottom: 15px; }
+.eyebrow { text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; color: var(--sage); font-weight: 600; margin-bottom: 10px; display: block; }
+.white { color: white; text-shadow: 0 2px 15px rgba(0,0,0,0.3); }
+
+/* Magische Cursor Hartjes */
+.cursor-heart {
+    position: fixed;
+    pointer-events: none;
+    color: var(--sage);
+    font-size: 15px;
+    z-index: 9999;
+    animation: fadeUp 1s forwards;
+}
+
+@keyframes fadeUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-50px) scale(0); opacity: 0; }
+}
+
+/* Het Geheime Hartje rechtsonder */
+#hidden-heart {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    font-size: 20px;
+    opacity: 0.2;
+    cursor: pointer;
+    transition: 0.5s;
+    z-index: 1000;
+}
+
+#hidden-heart:hover {
+    opacity: 1;
+    transform: scale(1.5) rotate(20deg);
+    color: #e74c3c;
+}
+
+/* Hoek-hartjes in de kaarten */
+.corner-heart {
+    position: absolute;
+    font-size: 12px;
+    color: var(--sage);
+    opacity: 0.4;
+    transition: 0.3s;
+}
+.glass-card:hover .corner-heart { opacity: 1; transform: scale(1.3); }
+.tl { top: 15px; left: 15px; }
+.tr { top: 15px; right: 15px; }
+.bl { bottom: 15px; left: 15px; }
+.br { bottom: 15px; right: 15px; }
+
+/* Hartjes in de knoppen (als decoratie) */
+.btn-primary::before {
+    content: '❤';
+    margin-right: 8px;
+    font-size: 0.7rem;
+    opacity: 0.8;
+}
+
+
+/* Compliment box hartjes */
+.compliment-box {
+    position: relative;
+    padding: 20px;
+}
+
+.compliment-box::after {
+    content: '❤❤❤';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--gold);
+}
+/* Glass Card */
+.glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    padding: 50px 30px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+    border: 1px solid rgba(255,255,255,0.6);
+    max-width: 450px;
+    width: 90%;
+}
+
+/* Buttons */
+.btn-primary {
+    background: var(--sage);
+    color: white;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 8px 15px rgba(130, 148, 125, 0.3);
+}
+.btn-primary:hover { transform: translateY(-3px); background: var(--text); }
+
+.btn-white { background: white; color: var(--text); border: none; padding: 15px 35px; border-radius: 50px; cursor: pointer; font-weight: 500; transition: 0.3s; }
+.btn-white:hover { transform: scale(1.05); }
+
+.btn-outline { background: none; border: 1.5px solid var(--sage); color: var(--sage); padding: 10px 25px; border-radius: 50px; cursor: pointer; margin-top: 15px; }
+
+.btn-link { background: none; border: none; color: var(--sage); cursor: pointer; text-decoration: underline; margin-left: 15px; }
+
+/* Photos Wall */
+.photo-container { 
+    position: absolute; 
+    width: 100%; 
+    height: 100%; 
+    z-index: -1;
+    overflow: hidden;
+}
+
+.polaroid {
+    position: absolute; 
+    background: white; 
+    padding: 8px 8px 30px 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15); 
+    width: 160px; /* Iets kleiner om er meer kwijt te kunnen */
+    transition: transform 0.5s ease;
+}
+
+.polaroid img { 
+    width: 100%; 
+    height: 140px; 
+    object-fit: cover; 
+    filter: sepia(20%); /* Geeft een licht vintage gevoel */
+}
+
+.polaroid p { 
+    font-family: 'Playfair Display', serif; 
+    font-size: 0.75rem; 
+    margin-top: 8px; 
+    text-align: center; 
+    color: #555;
+}
+
+/* Individuele posities en animaties */
+.p1 { top: 5%; left: 5%; transform: rotate(-8deg); animation: float 5s infinite ease-in-out; }
+.p2 { top: 8%; right: 7%; transform: rotate(10deg); animation: float 6s infinite ease-in-out 1s; }
+.p3 { bottom: 8%; left: 6%; transform: rotate(-5deg); animation: float 5.5s infinite ease-in-out 0.5s; }
+.p4 { bottom: 10%; right: 8%; transform: rotate(7deg); animation: float 7s infinite ease-in-out 2s; }
+
+/* Nieuwe posities */
+.p5 { top: 40%; left: 2%; transform: rotate(12deg); animation: float 6.5s infinite ease-in-out 1.5s; }
+.p6 { top: 35%; right: 3%; transform: rotate(-10deg); animation: float 5.8s infinite ease-in-out 0.8s; }
+.p7 { top: 2%; left: 40%; transform: rotate(3deg); animation: float 6.2s infinite ease-in-out 1.2s; }
+.p8 { bottom: 2%; right: 40%; transform: rotate(-4deg); animation: float 5.2s infinite ease-in-out 0.3s; }
+
+/* Mobiele aanpassing: verberg er een paar om het scherm niet te vol te maken */
+@media (max-width: 600px) {
+    .p5, .p6, .p7, .p8 { display: none; }
+    .polaroid { width: 130px; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+/* Extra: Als je over een foto hovert, komt hij naar voren */
+.polaroid:hover {
+    z-index: 100;
+    transform: scale(1.1) rotate(0deg) !important;
+    cursor: pointer;
+}
+
+.content-overlay {
+    text-align: center;
+    z-index: 10;
+    background: rgba(0,0,0,0.1); /* Subtiele donkere waas over foto's voor leesbaarheid */
+    padding: 20px;
+    border-radius: 20px;
+}
+
+/* Cake */
+.cake { position: relative; width: 180px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.tier { background: white; border-radius: 10px 10px 5px 5px; box-shadow: inset 0 -5px 10px rgba(0,0,0,0.05); border: 2px solid #eee; }
+.tier-bottom { width: 180px; height: 60px; z-index: 1; }
+.tier-top { width: 130px; height: 50px; margin-bottom: -5px; z-index: 2; background: #fffdf9; }
+
+.candles { position: absolute; top: -30px; display: flex; gap: 15px; z-index: 3; }
+.candle { width: 10px; height: 40px; background: var(--gold); border-radius: 5px; position: relative; cursor: pointer; transition: 0.3s; }
+.flame {
+    position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+    width: 12px; height: 20px; background: #ffca28; border-radius: 50% 50% 20% 20%;
+    box-shadow: 0 0 15px #ffca28; animation: flicker 0.6s infinite alternate;
+}
+@keyframes flicker {
+    from { transform: translateX(-50%) scale(1); opacity: 0.9; }
+    to { transform: translateX(-50%) scale(1.1); opacity: 1; }
+}
+
+/* Gift Box */
+#gift-container { height: 150px; display: flex; align-items: center; justify-content: center; }
+.gift-box {
+    width: 80px; height: 80px; background: var(--sage); position: relative; 
+    cursor: pointer; transition: 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+.gift-lid {
+    position: absolute; top: -10px; left: -5px; width: 90px; height: 20px;
+    background: var(--sage); border-bottom: 3px solid rgba(0,0,0,0.1);
+}
+.gift-ribbon {
+    position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+    width: 15px; height: 100%; background: var(--gold);
+}
+
+/* Ticket */
+.ticket {
+    background: white; border: 2px dashed var(--sage); padding: 25px;
+    border-radius: 15px; margin: 25px 0; position: relative;
+}
+.love-note { font-style: italic; color: var(--sage); font-size: 0.9rem; line-height: 1.5; }
+
+.hidden { display: none !important; }
