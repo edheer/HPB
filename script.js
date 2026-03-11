@@ -6,11 +6,16 @@ const compliments = [
     "Je bent sterker dan je zelf doorhebt. 🦾",
     "Je hebt de beste smaak in muziek en films. 🎶",
     "Dankjewel dat je er altijd voor me bent. ✧",
-    "Je bent een prachtig mens, van binnen en buiten. ✨"
+    "Je bent een prachtig mens, van binnen en buiten. ✨",
+    "Je hebt de beste smaak in hobby's en interesses. 🎨",
+    "Je hebt een hart van goud. 💛",
 ];
 
 // 2. Overal klikken is feest!
 document.addEventListener('mousedown', (e) => {
+    // Voorkom dat er confetti komt als we op knoppen of het cadeau klikken (dat heeft z'n eigen effecten)
+    if(e.target.tagName === 'BUTTON' || e.target.closest('#gift-container')) return;
+
     confetti({
         particleCount: 15,
         startVelocity: 20,
@@ -44,56 +49,73 @@ function nextStep(step) {
             currentStep.classList.remove('active');
             currentStep.style.display = 'none';
             nextSection.style.display = 'flex';
+            
             setTimeout(() => {
                 nextSection.classList.add('active');
+                
+                // Als we bij de complimentjes (stap 3) aankomen, start direct het typen van het eerste compliment!
+                if(step === 3 || step === '3') {
+                    const textEl = document.getElementById('compliment-text');
+                    typeWriter(textEl, "Je bent de meest lieve vriendin ooit. ❤");
+                }
             }, 50);
         }, 600);
     }
 }
 
-// 4. Complimentjes
-function newCompliment() {
-    const textEl = document.getElementById('compliment-text');
-    textEl.style.opacity = 0;
-    
-    confetti({
-        particleCount: 25,
-        angle: 60,
-        spread: 55,
-        origin: { x: 0 },
-        colors: ['#c5a059', '#ffffff']
-    });
-    confetti({
-        particleCount: 25,
-        angle: 120,
-        spread: 55,
-        origin: { x: 1 },
-        colors: ['#c5a059', '#ffffff']
-    });
+// 4. COMPLIMENTJES MET TYPEWRITER LOGICA
+let isTyping = false; // Dit voorkomt dat de tekst door elkaar loopt als ze heel snel klikt
 
-    setTimeout(() => {
-        let randomCompliment;
-        do {
-            randomCompliment = compliments[Math.floor(Math.random() * compliments.length)];
-        } while (randomCompliment === textEl.innerText);
-        
-        textEl.innerText = randomCompliment;
-        textEl.style.opacity = 1;
-    }, 400);
+function newCompliment() {
+    if (isTyping) return; // Doe niks als hij nog aan het typen is
+
+    const textEl = document.getElementById('compliment-text');
+    
+    // Confetti links en rechts afschieten
+    confetti({ particleCount: 25, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#c5a059', '#ffffff'] });
+    confetti({ particleCount: 25, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#c5a059', '#ffffff'] });
+
+    // Kies een random compliment dat anders is dan de huidige
+    let randomCompliment;
+    do {
+        randomCompliment = compliments[Math.floor(Math.random() * compliments.length)];
+    } while (randomCompliment === textEl.innerText);
+    
+    // Start het typen!
+    typeWriter(textEl, randomCompliment);
 }
 
-// 5. TAART LOGICA (Gerepareerd!)
+// De magische typewriter functie
+function typeWriter(element, text) {
+    isTyping = true;
+    element.innerHTML = ""; // Maak het vak leeg
+    element.classList.add("typing"); // Voeg CSS class toe voor knipperende cursor
+    let i = 0;
+
+    function type() {
+        if (i < text.length) {
+            element.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(type, 40); // 40ms per letter (leuk vlot tempo)
+        } else {
+            isTyping = false;
+            element.classList.remove("typing"); // Haal cursor weg als hij klaar is
+        }
+    }
+    type();
+}
+
+
+// 5. TAART LOGICA
 let blownOutCount = 0;
 function blowOut(candle) {
     const flame = candle.querySelector('.flame');
     
-    // Alleen actie als het vlammetje nog brandt
     if (flame && flame.style.display !== 'none') {
-        flame.style.display = 'none'; // Doof het vlammetje
-        candle.style.opacity = "0.4"; // Maak kaarsje lichter
+        flame.style.display = 'none'; 
+        candle.style.opacity = "0.4"; 
         blownOutCount++;
 
-        // Klein pufje rook/confetti per kaarsje
         confetti({
             particleCount: 15,
             velocity: 10,
@@ -102,7 +124,6 @@ function blowOut(candle) {
             colors: ['#ffffff', '#c5a059']
         });
 
-        // Als alle 3 de kaarsjes uit zijn
         if (blownOutCount === 3) {
             setTimeout(() => {
                 confetti({
@@ -111,7 +132,6 @@ function blowOut(candle) {
                     origin: { y: 0.6 },
                     colors: eliseTheme
                 });
-                // Toon de knop voor het cadeau
                 const unlockBtn = document.getElementById('gift-unlock');
                 unlockBtn.classList.remove('hidden');
                 unlockBtn.style.animation = 'shake 0.5s ease infinite';
@@ -120,7 +140,7 @@ function blowOut(candle) {
     }
 }
 
-// 6. BALLON CHASE LOGICA
+// 6. BALLON CHASE LOGICA (Blijft bewaard mocht je dit nog gebruiken)
 const balloon = document.getElementById('elise-balloon');
 if (balloon) {
     document.addEventListener('mousemove', (e) => {
@@ -141,6 +161,7 @@ if (balloon) {
 
 function popBalloon() {
     const b = document.getElementById('elise-balloon');
+    if(!b) return;
     const rect = b.getBoundingClientRect();
     confetti({
         particleCount: 100,
@@ -148,21 +169,27 @@ function popBalloon() {
         colors: ['#82947d', '#ffffff', '#e74c3c']
     });
     b.style.display = 'none';
-    document.getElementById('compliment-text').innerHTML = "<strong style='color: var(--gold)'>GEVANGEN!</strong><br>Je bent niet alleen lief, maar ook super snel! Je bent mijn favoriete persoon. ❤";
+    const complimentText = document.getElementById('compliment-text');
+    if(complimentText) {
+        complimentText.innerHTML = "<strong style='color: var(--gold)'>GEVANGEN!</strong><br>Je bent niet alleen lief, maar ook super snel! Je bent mijn favoriete persoon. ❤";
+    }
 }
 
-// 7. CADEAU FINALE
+// 7. CADEAU FINALE (Opgeschoond en werkend)
 const giftIcon = document.getElementById('gift-icon');
 if (giftIcon) {
     giftIcon.addEventListener('click', function() {
+        // Laat cadeau wegschieten
         this.style.transform = 'translateY(-100px) rotate(15deg) scale(0)';
         this.style.opacity = '0';
         
         setTimeout(() => {
-            this.parentElement.style.display = 'none';
+            // Verberg de box en toon de inhoud
+            document.getElementById('gift-container').classList.add('hidden');
             const finalContent = document.getElementById('final-content');
             finalContent.classList.remove('hidden');
             
+            // Start de 5-seconden lange confetti vuurwerkshow!
             var duration = 5 * 1000;
             var animationEnd = Date.now() + duration;
             var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
@@ -173,6 +200,8 @@ if (giftIcon) {
               var timeLeft = animationEnd - Date.now();
               if (timeLeft <= 0) return clearInterval(interval);
               var particleCount = 50 * (timeLeft / duration);
+              
+              // Links en rechts vuurwerk
               confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
               confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
             }, 250);
@@ -192,7 +221,9 @@ function createHeart() {
     heart.style.color = 'rgba(130, 148, 125, 0.3)';
     heart.style.zIndex = '-1';
     heart.style.transition = 'transform 6s linear, opacity 6s';
+    heart.style.pointerEvents = 'none'; // Zorgt dat ze het klikken niet blokkeren
     document.body.appendChild(heart);
+    
     setTimeout(() => {
         heart.style.transform = `translateY(110vh) rotate(${Math.random() * 360}deg)`;
         heart.style.opacity = '0';

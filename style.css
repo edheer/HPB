@@ -116,7 +116,40 @@ section.active {
     position: relative;
     padding: 20px;
 }
+.gift-box:hover {
+    animation: shake 0.5s infinite;
+    cursor: pointer;
+}
+.love-note {
+    min-height: 3em; /* Voorkomt dat de layout springt tijdens het typen */
+    line-height: 1.6;
+    font-size: 1.1rem;
+    position: relative;
+}
 
+.love-note::after {
+    content: "|";
+    margin-left: 3px;
+    color: var(--sage);
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Verberg de cursor als de tekst klaar is? Optioneel: */
+.typewriter-done::after {
+    display: none;
+}
+@keyframes shake {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(5deg); }
+    50% { transform: rotate(0deg); }
+    75% { transform: rotate(-5deg); }
+    100% { transform: rotate(0deg); }
+}
 .compliment-box::after {
     content: '❤❤❤';
     position: absolute;
